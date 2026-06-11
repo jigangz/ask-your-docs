@@ -1,0 +1,38 @@
+[
+  {
+    "id": "employee-handbook",
+    "title": "Employee Handbook",
+    "emoji": "🏢",
+    "description": "Northstar Labs — PTO, remote policy, benefits, expenses",
+    "suggestedQuestions": [
+      "How many vacation days do I get in my first year?",
+      "Can I work fully remote from outside BC?",
+      "What's the home-office budget for new hires?",
+      "What is Northstar's stock ticker symbol?"
+    ]
+  },
+  {
+    "id": "product-manual",
+    "title": "Product Manual",
+    "emoji": "☕",
+    "description": "BrewMaster Pro X2 espresso machine — setup, cleaning, warranty",
+    "suggestedQuestions": [
+      "How often should I descale the machine?",
+      "Why does my espresso taste bitter?",
+      "What does the warranty not cover?",
+      "Can it brew cold brew coffee?"
+    ]
+  },
+  {
+    "id": "lease-agreement",
+    "title": "Lease Agreement",
+    "emoji": "🏠",
+    "description": "Vancouver residential tenancy — rent, deposits, pets, notice",
+    "suggestedQuestions": [
+      "Can I have a dog in the unit?",
+      "How much notice do I need to give before moving out?",
+      "Who pays for electricity and internet?",
+      "What's the building manager's name?"
+    ]
+  }
+]

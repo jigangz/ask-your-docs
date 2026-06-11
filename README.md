@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧾 Ask Your Docs — Answers with receipts
 
-## Getting Started
+Turn any PDF, handbook, or contract into an assistant that **answers with cited sources** — and honestly says *"I don't know"* when the answer isn't in your documents.
 
-First, run the development server:
+> **The problem with most document chatbots:** they make things up. This one can't — every claim carries a citation with an exact quote you can click and verify, and off-document questions get a refusal instead of a hallucination.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ What it does
+
+- **Citations on every answer** — each claim links to the exact passage it came from; click a citation chip and the source highlights in the Receipts panel
+- **Refuses to guess** — questions the documents don't cover get an honest "not in these documents" instead of invented facts
+- **Confidence score** — every answer shows how fully the sources support it
+- **3 preloaded sample libraries** — employee handbook, product manual, lease agreement; zero signup to try
+- **Upload your own** — PDF / Markdown / TXT, parsed **in your browser**; chunks are embedded via the API and held in client memory only — nothing is stored server-side
+
+## 🔧 How it works
+
+```
+Document ──► section-aware chunking ──► MiniLM embeddings (Transformers.js)
+                                              │
+Question ──► embed ──► hybrid retrieval ──────┤
+             (dense cosine + BM25, fused      │
+              with Reciprocal Rank Fusion)    ▼
+                                   top-6 passages ──► Llama 3.3 70B (Groq)
+                                                       strict JSON: answer +
+                                                       citations + confidence
+                                                       + refusal flag
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Hybrid retrieval**: semantic vector search catches meaning; BM25 catches exact terms (model numbers, dollar amounts); RRF fuses both rankings
+- **Grounded generation**: the model may only use retrieved passages; citations are validated server-side against the actual chunk ids
+- **Zero database**: sample embeddings are precomputed at build time; uploads live in browser memory. The whole thing deploys as a single Next.js app
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Run locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+echo "GROQ_API_KEY=your_key_here" > .env.local   # free key at console.groq.com
+npm run dev                                       # → http://localhost:3000
+```
 
-## Learn More
+Rebuild the sample libraries (only needed if you edit `content/samples/`):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build:samples
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📦 Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+One-click on [Vercel](https://vercel.com/new): import the repo, set `GROQ_API_KEY`, deploy. No database, no other services.
 
-## Deploy on Vercel
+## 🧱 Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Transformers.js (`all-MiniLM-L6-v2`) · Groq (`llama-3.3-70b-versatile`) · hand-rolled BM25 + RRF
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+Built by **[Jigang (Harry) Zhou](https://github.com/jigangz)** — full-stack & AI engineer, Vancouver BC.
+FastAPI · Next.js · RAG · agents. **Want this on your team's documents? [Let's talk.](https://github.com/jigangz)**
